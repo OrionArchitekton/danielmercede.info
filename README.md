@@ -45,7 +45,7 @@ The page footer carries a single call to action - "Work with OIA on one workflow
 - **Vite 6** (build + dev server)
 - **React 19** + **react-dom 19**
 - **TypeScript ~5.8**, **@vitejs/plugin-react**
-- **Tailwind CSS** loaded via CDN (`cdn.tailwindcss.com`); no local Tailwind build step
+- **Tailwind CSS 3** compiled at build time via PostCSS (`tailwind.config.js`, `postcss.config.js`, `index.css`)
 - React/react-dom are bundled by Vite for production; the importmap in index.html is currently redundant as dependencies are not externalized in vite.config.ts
 - **schema.org Person / WebPage / WebSite** JSON-LD, Open Graph + Twitter Card meta
 - Hosted on **Vercel** (static hosting + SPA rewrites)
@@ -96,7 +96,7 @@ No source file references `API_KEY` or any Gemini/AI client, so this is dead con
 Deployed on Vercel as a static build.
 
 - **Build command:** `npm run build` → `dist/`
-- **Routing:** `vercel.json` rewrites all paths to `/index.html` (SPA catch-all)
+- **Caching:** `vercel.json` serves `/assets/*` with `Cache-Control: public, max-age=31536000, immutable` (no rewrites are configured)
 - **Headers:** `vercel.json` serves `/sitemap.xml` with `Content-Type: application/xml` and `Cache-Control: public, max-age=3600`
 
 ---
@@ -124,7 +124,7 @@ This is the site's explicit purpose, so the SEO surface is part of the contract:
 | `components/SectionHeader.tsx` | Shared section heading |
 | `types.ts` | TypeScript types for the data above |
 | `vite.config.ts` | Vite config (dev server, plugins, defines, `@` alias) |
-| `vercel.json` | SPA rewrites + sitemap headers |
+| `vercel.json` | Asset cache headers + sitemap headers |
 | `public/` | Favicons, manifest, `robots.txt`, `sitemap.xml`, portrait assets |
 
 ---
@@ -134,7 +134,7 @@ This is the site's explicit purpose, so the SEO surface is part of the contract:
 This identity surface is one of a set of intentionally separated personal domains. The following are rendered as reference links on the page (`constants.ts`):
 
 - **Professional Hub:** https://www.danmercede.com
-- **Identity Summary:** https://www.danielmercede.info
+- **Identity Summary:** https://www.danmercede.info
 - **LinkedIn:** https://www.linkedin.com/in/danmercede
 
 Each property serves a distinct role and is self-canonical.
