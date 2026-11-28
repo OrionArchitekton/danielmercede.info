@@ -48,7 +48,7 @@ The page footer carries a single call to action - "Work with OIA on one workflow
 - **Tailwind CSS 3** compiled at build time via PostCSS (`tailwind.config.js`, `postcss.config.js`, `index.css`)
 - React/react-dom are bundled by Vite for production; the importmap in index.html is currently redundant as dependencies are not externalized in vite.config.ts
 - **schema.org Person / WebPage / WebSite** JSON-LD, Open Graph + Twitter Card meta
-- Hosted on **Vercel** (static hosting + SPA rewrites)
+- Hosted on **Vercel** (static hosting; `vercel.json` sets cache headers only, no rewrites)
 
 ---
 
@@ -117,7 +117,7 @@ This is the site's explicit purpose, so the SEO surface is part of the contract:
 
 | Path | Holds |
 |------|-------|
-| `index.html` | HTML shell: meta tags, JSON-LD, Tailwind CDN, React importmap |
+| `index.html` | HTML shell: meta tags, JSON-LD, Google Fonts stylesheet, React importmap |
 | `index.tsx` | React entry point; mounts `<App />` into `#root` |
 | `App.tsx` | The single profile card (header, overview, competencies, affiliations, links, CTA, footer) |
 | `constants.ts` | `COMPETENCIES`, `ORGANIZATIONS`, `LINKS`, and image metadata |
